@@ -118,6 +118,23 @@ console.log(JSON.stringify(eval(code)));
             )
             self.assertNotEqual(result.returncode, 0)
 
+    def test_validation_accepts_ec2_and_jetson_without_admitting_other_platforms(self):
+        workflow = yaml.safe_load(
+            (ROOT / ".github/workflows/validate-runner-routing.yml").read_text()
+        )
+        route = workflow["jobs"]["validate"]["runs-on"]
+        self.assertIsInstance(route, list)
+        fixtures = [
+            ({"self-hosted", "Linux", "ARM64"}, True),
+            ({"self-hosted", "Linux", "ARM64", "Jetson"}, True),
+            ({"self-hosted", "Linux", "X64"}, False),
+            ({"self-hosted", "macOS", "ARM64"}, False),
+            ({"Linux", "ARM64"}, False),
+        ]
+        for labels, expected in fixtures:
+            with self.subTest(labels=labels):
+                self.assertEqual(set(route).issubset(labels), expected)
+
     def test_persistent_runner_only_accepts_trusted_pushes_and_dispatches(self):
         events = yaml.safe_load(
             (ROOT / ".github/workflows/validate-runner-routing.yml").read_text()
