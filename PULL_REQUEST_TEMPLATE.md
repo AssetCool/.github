@@ -1,16 +1,15 @@
-<!-- markdownlint-disable MD041 -->
 <!--
-For work in progress pull requests, use the Draft PR feature:
-https://github.blog/2019-02-14-introducing-draft-pull-requests/
+     For Work In Progress Pull Requests, please use the Draft PR feature,
+     see https://github.blog/2019-02-14-introducing-draft-pull-requests/ for further details.
 
-For a timely review, avoid force-pushing additional commits after your PR
-has received reviews or comments.
+     For a timely review/response, please avoid force-pushing additional
+     commits if your PR already received reviews or comments.
 
-Before submitting a pull request:
-- 👷‍♀️ Keep the PR small and focused.
-- ✅ Provide tests for your changes where applicable.
-- 📝 Use descriptive commit messages.
-- 📗 Update related documentation and include relevant screenshots.
+     Before submitting a Pull Request, please ensure you've done the following:
+     - 👷‍♀️ Create small PRs. In most cases this will be possible.
+     - ✅ Provide tests for your changes if possible.
+     - 📝 Use descriptive commit messages.
+     - 📗 Update any related documentation and include any relevant screenshots.
 -->
 
 ## What type of PR is this? (check all applicable)
@@ -28,19 +27,16 @@ Before submitting a pull request:
 
 ## Description
 
-<!--
-Summarise the problem and resulting behaviour in the user's domain language.
-Keep prose brief. Add the smallest useful diagram, diff sketch, pseudocode or
-file/call tree to explain the change when it helps reviewers.
--->
+<!-- Summarise the problem and resulting behaviour. Use a brief diagram, diff or pseudocode when helpful. -->
 
 ## Related Tickets & Documents
-
 <!--
-Link originating issues/specifications and genuine dependencies. Use "Closes"
-only when merging should close the issue; otherwise use "Relates to".
-Remove unused placeholders.
-https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue
+For pull requests that relate or close an issue, please include them
+below.  We like to follow [Github's guidance on linking issues to pull requests](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue).
+
+For example having the text: "Closes #1234" would connect the current pull
+request to issue 1234.  And when we merge the pull request, Github will
+automatically close the issue.
 -->
 
 - Closes #
@@ -48,30 +44,17 @@ https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-
 - Depends on #
 
 ## Approach / Notes for reviewers
-
-<!-- Why this approach? What should reviewers focus on? -->
+<!-- Why this approach? Anything reviewers should focus on? -->
 
 ## How to test
-
-<!-- Provide reproducible commands and steps. Mark inapplicable checks explicitly. -->
-
+<!-- Commands + steps -->
 - [ ] Unit:
 - [ ] Integration:
 - [ ] Manual:
 
 ## Tests, Screenshots, Recordings
 
-<!--
-Provide concrete before/after evidence tied to the originating issue's
-acceptance criteria and the behaviour changed. Prefer screenshots or recordings
-for visual changes when the environment supports them; failing/passing test
-output or console output is suitable execution-based evidence.
-
-State the tested revision and environment, the test setup where relevant, what
-is verified and what remains. Keep CI, source integration, deployment and user
-acceptance distinct. Link actual evidence; never claim an unperformed test or
-invent an attachment. Keep raw evidence outside Git.
--->
+<!-- Tie before/after evidence to the issue's acceptance criteria; include relevant screenshots or test output. -->
 
 - **Before:**
 - **After:**
@@ -81,7 +64,8 @@ invent an attachment. Keep raw evidence outside Git.
 ## Added/updated tests?
 
 - [ ] 👍 Yes
-- [ ] 🙅 No, and this is why:
+- [ ] 🙅 No, and this is why: _please replace this line with details on why tests
+      have not been included_
 - [ ] 🙋 I need help with writing tests
 - [ ] ❌ Not required
 
@@ -98,15 +82,9 @@ invent an attachment. Keep raw evidence outside Git.
 - [ ] 🟠 Medium
 - [ ] 🔴 High
 
-**Door:** <!-- one-way or two-way; explain rollback or recovery constraints. -->
+**Door:** <!-- One-way or two-way; explain rollback or recovery constraints. -->
 
-**Blast Radius:** <!-- Name the affected area and describe potential impact. -->
-
-<!--
-A two-way door is straightforward to reverse. A one-way door involves
-destructive actions or decisions that are hard to reverse. Describe actual
-rollout risks and affected users, services or data.
--->
+**Blast Radius:** <!-- Describe the affected users, services or data and potential impact. -->
 
 ## Post-merge tasks (optional -- provide details if checked)
 
