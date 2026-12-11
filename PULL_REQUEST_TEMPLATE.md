@@ -61,6 +61,10 @@ automatically close the issue.
 - **Tested revision / environment:**
 - **Remaining verification / acceptance:**
 
+_Consider refering back to referring back to the Acceptance Criteria defined for the
+original github issue. This can then act as a guide as to whether the reviewer
+determines the feature/bug to be complete._
+
 ## Added/updated tests?
 
 - [ ] 👍 Yes
