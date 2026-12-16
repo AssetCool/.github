@@ -16,9 +16,8 @@ on:
 permissions: {}
 jobs:
   power:
-    runs-on:
-      group: Jetson
-      labels: [self-hosted, Jetson]
+    # Each power operation needs a fresh host independent of the worker it starts.
+    runs-on: ubuntu-24.04
     environment: trustedec2-power
     permissions:
       id-token: write

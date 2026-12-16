@@ -27,7 +27,8 @@ class TrustedRunnerTests(unittest.TestCase):
         self.assertEqual(job["permissions"], {"id-token": "write"})
         self.assertFalse(any("checkout" in s.get("uses", "") for s in job["steps"]))
         self.assertNotIn("secrets.", str(job))
-        self.assertEqual(job["runs-on"]["group"], "Jetson")
+        self.assertEqual(job["runs-on"], "ubuntu-24.04")
+        self.assertNotIn("container", job)
         script = job["steps"][0]["run"]
         for action, lease, valid in (
             ("start", "", True),

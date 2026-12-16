@@ -39,6 +39,8 @@ privileged approval configuration is changed by this placement update.
 
 ## Reservations for on-demand workers
 
+Start and release each run on a fresh GitHub-hosted Ubuntu worker.
+The reserved job still requires the restricted self-hosted group.
 Call `_trustedec2-power.yml` at a reviewed full commit, with only id-token write
 permission. The caller needs a restricted `trustedec2-power` environment with its
 power role and relay variables configured by the administrator. No secrets or
