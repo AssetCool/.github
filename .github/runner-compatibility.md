@@ -36,3 +36,12 @@ deployment and hardware/operator acceptance remain separate.
 
 No runner registration, group access, host package, deployment, publisher or
 privileged approval configuration is changed by this placement update.
+
+## Reservations for on-demand workers
+
+Call `_trustedec2-power.yml` at a reviewed full commit, with only id-token write
+permission. The caller needs a restricted `trustedec2-power` environment with its
+power role and relay variables configured by the administrator. No secrets or
+checkout are required. Only start trusted work after the current run attempt
+has a confirmed reservation. Release the exact returned lease after success or
+failure. Retry the whole run to obtain a new reservation.

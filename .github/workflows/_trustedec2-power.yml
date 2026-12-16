@@ -1,0 +1,76 @@
+name: Reserve or release trusted ARM64 automation
+on:
+  workflow_call:
+    inputs:
+      operation:
+        type: string
+        required: true
+      lease_id:
+        type: string
+        default: ""
+    outputs:
+      lease_id:
+        value: ${{ jobs.power.outputs.lease_id }}
+      attempt:
+        value: ${{ jobs.power.outputs.attempt }}
+permissions: {}
+jobs:
+  power:
+    runs-on:
+      group: Jetson
+      labels: [self-hosted, Jetson]
+    environment: trustedec2-power
+    permissions:
+      id-token: write
+    timeout-minutes: 20
+    outputs:
+      lease_id: ${{ steps.identity.outputs.lease_id }}
+      attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      - name: Validate the reservation before requesting credentials
+        id: identity
+        shell: bash
+        env:
+          OPERATION: ${{ inputs.operation }}
+          RESERVATION: ${{ inputs.lease_id }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]{0,18}$ ]]
+          [[ "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]{0,4}$ ]]
+          case "$OPERATION" in
+            start)
+              [[ -z "$RESERVATION" ]]
+              RESERVATION="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+              ;;
+            release)
+              [[ "$RESERVATION" =~ ^[1-9][0-9]{0,18}-[1-9][0-9]{0,4}$ ]]
+              [[ "$RESERVATION" == "$GITHUB_RUN_ID-"* ]]
+              (( ${RESERVATION##*-} <= GITHUB_RUN_ATTEMPT ))
+              ;;
+            *) exit 2 ;;
+          esac
+          printf 'lease_id=%s\nattempt=%s\n' "$RESERVATION" "${RESERVATION##*-}" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a
+        with:
+          role-to-assume: ${{ vars.TRUSTEDEC2_POWER_ROLE }}
+          role-session-name: trustedec2-${{ github.run_id }}
+          aws-region: eu-west-2
+          unset-current-credentials: true
+      - name: Require a confirmed reservation response
+        shell: bash
+        env:
+          RELAY: ${{ vars.TRUSTEDEC2_POWER_RELAY }}
+          OPERATION: ${{ inputs.operation }}
+          LEASE: ${{ steps.identity.outputs.lease_id }}
+        run: |
+          set -euo pipefail
+          out="$(mktemp "$RUNNER_TEMP/trustedec2.XXXXXXXX")"
+          trap 'rm -f -- "$out"' EXIT
+          payload="$(printf '{"action":"%s","lease_id":"%s"}' "$OPERATION" "$LEASE")"
+          error="$(aws lambda invoke --region eu-west-2 --function-name "${RELAY:?}" \
+            --cli-binary-format raw-in-base64-out --cli-read-timeout 930 \
+            --payload "$payload" --query FunctionError --output text "$out")"
+          [[ "$error" == None ]]
+          expected=ready
+          if [[ "$OPERATION" == release ]]; then expected=released; fi
+          jq -e --arg expected "$expected" '.status == $expected' "$out"
