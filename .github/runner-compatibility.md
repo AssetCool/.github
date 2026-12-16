@@ -1,6 +1,6 @@
 # EC2 and Jetson CI placement
 
-Portable jobs listed below require `self-hosted`, `Linux` and `ARM64`, with no
+Portable jobs listed below require `self-hosted`, `Linux`, `ARM64` and `candidate-ci`, with no
 runner-group restriction. Eligible organization EC2 ARM64 runners and Jetsons
 can both accept them. Existing repository/group access still applies. AMD64,
 macOS and GitHub-hosted workers do not match this route.

@@ -125,8 +125,10 @@ console.log(JSON.stringify(eval(code)));
         route = workflow["jobs"]["validate"]["runs-on"]
         self.assertIsInstance(route, list)
         fixtures = [
-            ({"self-hosted", "Linux", "ARM64"}, True),
-            ({"self-hosted", "Linux", "ARM64", "Jetson"}, True),
+            ({"self-hosted", "Linux", "ARM64", "candidate-ci"}, True),
+            ({"self-hosted", "Linux", "ARM64", "trustedec2"}, False),
+            ({"self-hosted", "Linux", "ARM64"}, False),
+            ({"self-hosted", "Linux", "ARM64", "Jetson", "candidate-ci"}, True),
             ({"self-hosted", "Linux", "X64"}, False),
             ({"self-hosted", "macOS", "ARM64"}, False),
             ({"Linux", "ARM64"}, False),

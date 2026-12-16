@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: [self-hosted, Linux, ARM64, candidate-ci]
     timeout-minutes: 10
     env:
       CI_CHECKOUT_DIR: ci-${{ github.run_id }}-${{ github.run_attempt }}-routing
