@@ -9,11 +9,14 @@ macOS and GitHub-hosted workers do not match this route.
 
 - `validate-runner-routing.yml` / `validate`
 
-Shared issue-workflow callers use the existing optional empty `runner-group`
-input and explicit ARM64 labels. Workflow events, trust/fork guards, token
-permissions, commands, runtime/image pins, artifacts and failure propagation
-retain their existing contracts. A label match is scheduling eligibility; it
-does not prove a worker has the tools, capacity or kernel features for a job.
+## Trusted issue automation
+
+Consumers that can write issues must use a reviewed immutable workflow commit,
+an explicit restricted runner group and the dedicated runner label. The caller
+does not need to inherit repository secrets. The pinned GitHub Script action
+uses the caller's issue permission. Verify both the caller and the reusable
+workflow with the runner administrator before enabling the route. The routing
+test above remains on general CI.
 
 ## Verification and remaining boundaries
 
